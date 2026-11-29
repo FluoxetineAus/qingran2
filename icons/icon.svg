@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#24543d"/>
+      <stop offset="1" stop-color="#0f2b1f"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="72%" cy="14%" r="72%">
+      <stop stop-color="#d9f36b" stop-opacity=".20"/>
+      <stop offset="1" stop-color="#d9f36b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="flame" x1="0" y1="0" x2=".2" y2="1">
+      <stop stop-color="#f7ffd8"/>
+      <stop offset=".55" stop-color="#d9f36b"/>
+      <stop offset="1" stop-color="#a8d441"/>
+    </linearGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <rect width="1024" height="1024" fill="url(#glow)"/>
+  <circle cx="512" cy="512" r="354" fill="none" stroke="#f7f3e8" stroke-opacity=".10" stroke-width="2"/>
+  <circle cx="512" cy="518" r="236" fill="#d9f36b" opacity=".08" filter="url(#soft)"/>
+  <path d="M512 196c92 118 174 204 174 344 0 128-84 236-174 278-90-42-174-150-174-278 0-114 68-188 122-268 14 62 34 106 56 148 26-72 18-160-4-224Z" fill="url(#flame)"/>
+  <path d="M512 520c44 40 68 84 56 132-10 44-34 74-56 86-22-12-46-42-56-86-12-48 12-92 56-132Z" fill="#153629" opacity=".92"/>
+  <path d="M726 282c5 34 21 50 55 55-34 5-50 21-55 55-5-34-21-50-55-55 34-5 50-21 55-55Z" fill="#f7f3e8" opacity=".92"/>
+</svg>
