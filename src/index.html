@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="modern">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta id="themeColorMeta" name="theme-color" content="#f2efe7" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="轻燃" />
+  <meta name="application-name" content="轻燃" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>轻燃 · 私人减脂教练</title>
+  <meta name="description" content="本地优先的减脂记录与 DeepSeek 私人教练：热量预算、饮食、训练组记录和体重趋势。" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <script>
+    try {
+      const saved = JSON.parse(localStorage.getItem("qingran.fit.v1") || "null");
+      if (saved && saved.settings && saved.settings.theme === "skeuo") {
+        document.documentElement.dataset.theme = "skeuo";
+        const meta = document.getElementById("themeColorMeta");
+        if (meta) meta.setAttribute("content", "#c9c0ae");
+      }
+    } catch (_) {}
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="skeuo.css" />
+</head>
+<body>
+  <!-- ============ SVG ICON SPRITE ============ -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12.5 3c.6 3.1-.7 4.4-2 5.7-1.4 1.4-2.8 2.8-2.8 5.5a4.3 4.3 0 0 0 8.6 0c0-1.5-.6-2.7-1.3-3.8-.3 1.2-.9 2-1.9 2.4.5-3.2-.4-6.6-.6-9.8Z"/><path d="M12.2 21a7 7 0 0 0 7-7c0-4.9-3.4-7.6-4.6-9.6"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3.5 10.5 8.5-7 8.5 7"/><path d="M5.5 9v10.5a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9"/><path d="M9.5 20.5v-6h5v6"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.5" cy="6.5" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="17.5" r="1"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.5 11.4a7.9 7.9 0 0 1-8.2 7.8 8.6 8.6 0 0 1-3.1-.6L4 20.5l1.5-4.3a7.5 7.5 0 0 1-1-3.8 7.9 7.9 0 0 1 8-7.8 8 8 0 0 1 8 6.8Z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20.2c.7-3.3 3.6-5.3 7.2-5.3s6.5 2 7.2 5.3"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M7 8v8M3.5 10v4M17 8v8M20.5 10v4M7 12h10M4.8 12h1.7M17.5 12h1.7"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="4"/><path d="M8 9.5a4.2 4.2 0 0 1 8 0"/><path d="m12 9.5 2-2"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15.1A8.2 8.2 0 0 1 8.9 4a8.2 8.2 0 1 0 11.1 11.1Z"/></symbol>
+    <symbol id="i-steps" viewBox="0 0 24 24"><path d="M8.5 13.5c-1.5 0-2.7 1.1-2.7 2.8 0 1.5 1 2.4 2.2 2.4 1.6 0 2.8-1.2 2.8-3 0-1.3-.9-2.2-2.3-2.2Z"/><path d="M15.8 5.2c-1.2 0-2.1 1-2.1 2.4 0 1.5.8 2.5 2 2.5 1.3 0 2.2-1.2 2.2-2.8 0-1.2-.8-2.1-2.1-2.1Z"/><path d="M9 11.5c.4-2.2 2-3.7 4.3-3.7 1.9 0 3.2 1 3.2 2.4 0 1.2-1 1.9-2.2 2.3"/></symbol>
+    <symbol id="i-water" viewBox="0 0 24 24"><path d="M12 3.5S5.8 10.2 5.8 14.4a6.2 6.2 0 0 0 12.4 0C18.2 10.2 12 3.5 12 3.5Z"/><path d="M9.2 15.2a3 3 0 0 0 2.8 2.7"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 4.2 4.2"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.7 2.7-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5v.2h-3.8v-.2a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1L4.5 17l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3v-3.8h.3a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9L4.4 7l2.7-2.7.1.1a1.7 1.7 0 0 0 1.9.3A1.7 1.7 0 0 0 10.2 3v-.3H14V3a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.7 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1h.2v3.8h-.2a1.7 1.7 0 0 0-1.4 1.2Z"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M13.5 6.5 17.5 10.5M4 20l1-4.5L16 4.5a2.1 2.1 0 0 1 3 0l.5.5a2.1 2.1 0 0 1 0 3L8.5 19 4 20Z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.8 7l.8 13h8.8l.8-13"/><path d="M10 10.5v6M14 10.5v6"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.8-4.3 4.2 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.6l5.9-.8L12 3.5Z"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m20.5 4-7.2 16-3.1-6.3L4 10.6 20.5 4Z"/><path d="m10.2 13.7 4-4.3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 6.5"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3c.5 4.8 2.7 7 7.5 7.5C14.7 11 12.5 13.2 12 18c-.5-4.8-2.7-7-7.5-7.5C9.3 10 11.5 7.8 12 3Z"/><path d="M19 16.5c.2 1.8 1 2.6 2.8 2.8-1.8.2-2.6 1-2.8 2.8-.2-1.8-1-2.6-2.8-2.8 1.8-.2 2.6-1 2.8-2.8Z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5l3 1.5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 21 20H3L12 4Z"/><path d="M12 9.5v4.5M12 17.2h.01"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.5v11M7.5 10l4.5 4.5 4.5-4.5"/><path d="M4.5 16.5v2a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-2"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 20.5v-11M7.5 14l4.5-4.5 4.5 4.5"/><path d="M4.5 7.5v-2a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v2"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8.5" cy="11.5" r="4"/><path d="m11.5 14.5 8-8M16.5 9.5l2 2M18.5 7.5l2 2"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8h.01"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l2.2-5 4 10 2.2-5H21"/></symbol>
+    <symbol id="i-utensils" viewBox="0 0 24 24"><path d="M7 3.5v7M4.5 3.5v4a2.5 2.5 0 0 0 5 0v-4M7 10.5v10M16.5 3.5c-1.5 1.2-2 3-2 5.2 0 1.8.7 2.8 2 2.8s2-1 2-2.8c0-2.2-.5-4-2-5.2ZM16.5 11.5v9"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5 19 12 8 18.5v-13Z"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/></symbol>
+  </svg>
+
+  <!-- ============ ONBOARDING ============ -->
+  <div id="onboarding" class="onboarding" hidden>
+    <div class="onb-shell">
+      <div class="onb-top">
+        <div class="brand">
+          <div class="brand-mark"><svg class="icon"><use href="#i-flame"/></svg></div>
+          <div class="brand-name">轻燃 <span>LEAN</span></div>
+        </div>
+        <div class="step-count" id="onbStepCount">01 / 03</div>
+      </div>
+      <div class="onb-progress" aria-hidden="true">
+        <i class="active"></i><i></i><i></i>
+      </div>
+
+      <div class="onb-step" data-step="1">
+        <div>
+          <div class="onb-kicker">Your baseline</div>
+          <h2>先认识一下<br><em>你的身体</em></h2>
+          <p class="onb-sub">这些数据只保存在你的手机里，用来计算基础代谢和每日热量预算。之后可以随时修改。</p>
+        </div>
+        <div class="onb-form">
+          <div>
+            <label class="onb-label" for="onbName">怎么称呼你（选填）</label>
+            <input id="onbName" class="onb-input" type="text" maxlength="12" placeholder="例如：小林" autocomplete="nickname" />
+          </div>
+          <div>
+            <span class="onb-label">生理性别</span>
+            <div class="onb-seg" id="onbSex">
+              <button type="button" data-sex="female" class="active">女性</button>
+              <button type="button" data-sex="male">男性</button>
+            </div>
+          </div>
+          <div class="field-row-3">
+            <div>
+              <label class="onb-label" for="onbAge">年龄</label>
+              <div class="onb-input-wrap"><input id="onbAge" class="onb-input" type="number" inputmode="numeric" min="14" max="90" placeholder="28" /><span>岁</span></div>
+            </div>
+            <div>
+              <label class="onb-label" for="onbHeight">身高</label>
+              <div class="onb-input-wrap"><input id="onbHeight" class="onb-input" type="number" inputmode="decimal" min="120" max="220" placeholder="165" /><span>cm</span></div>
+            </div>
+            <div>
+              <label class="onb-label" for="onbWeight">体重</label>
+              <div class="onb-input-wrap"><input id="onbWeight" class="onb-input" type="number" inputmode="decimal" min="30" max="260" step="0.1" placeholder="60" /><span>kg</span></div>
+            </div>
+          </div>
+          <div>
+            <label class="onb-label" for="onbWaist">腰围（选填）</label>
+            <div class="onb-input-wrap"><input id="onbWaist" class="onb-input" type="number" inputmode="decimal" min="40" max="200" step="0.1" placeholder="76" /><span>cm</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="onb-step" data-step="2" hidden>
+        <div>
+          <div class="onb-kicker">Your energy</div>
+          <h2>你每天大概<br><em>动多少</em></h2>
+          <p class="onb-sub">活动量按“包含训练在内的整周平均水平”来选。拿不准就选低一档；热量缺口会限制在 TDEE 的 20% 以内。</p>
+        </div>
+        <div class="onb-form">
+          <div>
+            <span class="onb-label">日常活动水平</span>
+            <div class="onb-choices" id="onbActivity">
+              <button type="button" class="onb-choice" data-activity="sedentary">
+                <span class="radio"></span><span class="onb-choice-main"><b>久坐为主</b><span>办公室、很少走动，每周训练 0–2 次</span></span><span class="choice-kcal">× 1.20</span>
+              </button>
+              <button type="button" class="onb-choice" data-activity="light">
+                <span class="radio"></span><span class="onb-choice-main"><b>轻度活动</b><span>日常走动较多，或每周训练 2–3 次</span></span><span class="choice-kcal">× 1.375</span>
+              </button>
+              <button type="button" class="onb-choice active" data-activity="moderate">
+                <span class="radio"></span><span class="onb-choice-main"><b>中度活动</b><span>每周训练 3–4 次，或工作中常走动</span></span><span class="choice-kcal">× 1.55</span>
+              </button>
+              <button type="button" class="onb-choice" data-activity="active">
+                <span class="radio"></span><span class="onb-choice-main"><b>高度活动</b><span>体力工作，或每周高强度训练 5 次以上</span></span><span class="choice-kcal">× 1.725</span>
+              </button>
+            </div>
+          </div>
+          <div>
+            <span class="onb-label">减脂速度</span>
+            <div class="onb-choices" id="onbGoal">
+              <button type="button" class="onb-choice" data-goal="0.25">
+                <span class="radio"></span><span class="onb-choice-main"><b>温和 · 0.25 kg/周</b><span>适合新手、睡眠一般或不想太饿</span></span><span class="choice-kcal">−275 kcal</span>
+              </button>
+              <button type="button" class="onb-choice active" data-goal="0.5">
+                <span class="radio"></span><span class="onb-choice-main"><b>标准 · 0.5 kg/周</b><span>可持续的常见节奏，需要稳定执行</span></span><span class="choice-kcal">−550 kcal</span>
+              </button>
+              <button type="button" class="onb-choice" data-goal="0.75">
+                <span class="radio"></span><span class="onb-choice-main"><b>较快 · 0.75 kg/周</b><span>更适合体重基数较大、时间有限的人</span></span><span class="choice-kcal">−825 kcal</span>
+              </button>
+            </div>
+          </div>
+          <div class="onb-preview" id="onbPreview">
+            <div class="onb-preview-top"><span>预计每日热量预算</span><b>— <small>kcal</small></b></div>
+            <p>根据 Mifflin-St Jeor 公式估算，实际以 2–3 周体重趋势为准。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="onb-step" data-step="3" hidden>
+        <div>
+          <div class="onb-kicker">Your training</div>
+          <h2>训练不用多<br><em>够用就好</em></h2>
+          <p class="onb-sub">我会按你的条件生成一份每周训练安排。力量训练优先，剩下的交给日常活动和饮食缺口。</p>
+        </div>
+        <div class="onb-form">
+          <div>
+            <span class="onb-label">每周能认真训练几次</span>
+            <div class="onb-stepper">
+              <button type="button" data-onb-days="-1" aria-label="减少训练天数"><svg class="icon"><use href="#i-chevron-left"/></svg></button>
+              <div class="onb-stepper-value"><span id="onbDays">3</span><span>次 / 周</span></div>
+              <button type="button" data-onb-days="1" aria-label="增加训练天数"><svg class="icon"><use href="#i-chevron-right"/></svg></button>
+            </div>
+          </div>
+          <div>
+            <span class="onb-label">可用器械</span>
+            <div class="onb-chips" id="onbEquip">
+              <button type="button" class="onb-chip active" data-equip="bodyweight">自重 / 家里</button>
+              <button type="button" class="onb-chip" data-equip="dumbbell">哑铃</button>
+              <button type="button" class="onb-chip" data-equip="gym">健身房</button>
+            </div>
+          </div>
+          <div>
+            <span class="onb-label">训练经验</span>
+            <div class="onb-chips" id="onbExp">
+              <button type="button" class="onb-chip active" data-exp="beginner">刚开始</button>
+              <button type="button" class="onb-chip" data-exp="intermediate">有基础</button>
+              <button type="button" class="onb-chip" data-exp="advanced">比较熟练</button>
+            </div>
+          </div>
+          <div class="onb-preview">
+            <div class="onb-preview-top"><span>方案预览</span><b id="onbPlanName">全身 A/B/C</b></div>
+            <p id="onbPlanDesc">每周 3 次全身力量训练，每次约 30–40 分钟，动作会按器械自动匹配。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="onb-error" id="onbError" role="status" aria-live="polite"></div>
+      <div class="onb-foot">
+        <button type="button" class="back" id="onbBack" aria-label="上一步" hidden><svg class="icon"><use href="#i-chevron-left"/></svg></button>
+        <button type="button" class="btn next" id="onbNext">继续</button>
+      </div>
+      <p class="onb-legal">本工具用于日常健康管理，不替代医疗诊断。如有伤病、孕产、慢性病或进食障碍史，请先咨询医生。</p>
+    </div>
+  </div>
+
+  <!-- ============ APP ============ -->
+  <div id="app" hidden>
+    <section class="view active" id="view-today">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow" id="todayEyebrow"><span class="dot"></span><span>今天</span></div>
+          <h1 id="todayGreeting">你好</h1>
+        </div>
+        <button class="avatar-btn" data-action="profile" id="todayAvatar" aria-label="打开我的">你</button>
+      </header>
+      <div id="todayContent"></div>
+    </section>
+
+    <section class="view" id="view-log">
+      <header class="page-head">
+        <div class="page-head-row">
+          <div>
+            <div class="eyebrow"><span class="dot"></span><span>Daily log</span></div>
+            <h1>记录</h1>
+          </div>
+          <div class="date-switch">
+            <button data-action="date-prev" aria-label="前一天"><svg class="icon"><use href="#i-chevron-left"/></svg></button>
+            <span class="date-label" id="logDateLabel">今天</span>
+            <button data-action="date-next" id="dateNext" aria-label="后一天"><svg class="icon"><use href="#i-chevron-right"/></svg></button>
+          </div>
+        </div>
+      </header>
+      <div id="logContent"></div>
+    </section>
+
+    <section class="view coach-page" id="view-coach">
+      <header class="coach-head">
+        <div class="coach-id">
+          <div class="coach-avatar"><svg class="icon"><use href="#i-sparkle"/></svg></div>
+          <div>
+            <h1>轻燃教练</h1>
+            <div class="coach-status"><i class="status-dot" id="coachStatusDot"></i><span id="coachStatusText">DeepSeek 未连接</span></div>
+          </div>
+        </div>
+        <button class="icon-btn" data-action="api-settings" aria-label="教练设置"><svg class="icon"><use href="#i-settings"/></svg></button>
+      </header>
+      <div id="coachContent"></div>
+    </section>
+
+    <section class="view" id="view-profile">
+      <header class="page-head">
+        <div class="eyebrow"><span class="dot"></span><span>My plan</span></div>
+        <h1>我的</h1>
+      </header>
+      <div id="profileContent"></div>
+    </section>
+  </div>
+
+  <!-- ============ TAB BAR ============ -->
+  <nav class="tabbar" id="tabbar" hidden aria-label="主导航">
+    <button class="tab active" data-view="today"><svg class="icon"><use href="#i-home"/></svg><span>今日</span></button>
+    <button class="tab" data-view="log"><svg class="icon"><use href="#i-list"/></svg><span>记录</span></button>
+    <button class="tab" data-view="coach"><svg class="icon"><use href="#i-chat"/></svg><span>教练</span></button>
+    <button class="tab" data-view="profile"><svg class="icon"><use href="#i-user"/></svg><span>我的</span></button>
+  </nav>
+
+  <!-- ============ COMPOSER ============ -->
+  <div class="composer-wrap" id="composerWrap" hidden>
+    <div class="chat-quick" id="chatQuick">
+      <button class="quick-chip" data-quick="今天练什么？结合我的计划给一个 20 分钟版本。">今天练什么</button>
+      <button class="quick-chip" data-quick="帮我复盘这周的饮食和训练，只给一个最重要的调整。">这周复盘</button>
+      <button class="quick-chip" data-quick="我今天要点外卖，怎么点更稳？">外卖怎么吃</button>
+      <button class="quick-chip" data-quick="我有点想吃甜的，有什么办法？">想吃甜食</button>
+    </div>
+    <div class="composer">
+      <textarea id="chatInput" rows="1" placeholder="问问你的教练…" maxlength="1200" aria-label="给教练发消息"></textarea>
+      <button class="send-btn" id="chatSend" data-action="send-chat" aria-label="发送"><svg class="icon"><use href="#i-send"/></svg></button>
+    </div>
+  </div>
+
+  <!-- ============ SESSION ============ -->
+  <div id="sessionScreen" class="session-screen" hidden></div>
+
+  <!-- ============ OVERLAY ============ -->
+  <div id="overlay" class="overlay" hidden>
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="操作面板">
+      <div class="sheet-grab"></div>
+      <div id="sheetContent"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div style="padding:40px 24px;text-align:center;font-family:sans-serif">轻燃需要开启 JavaScript 才能使用。</div>
+  </noscript>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
