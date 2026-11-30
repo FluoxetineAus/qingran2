@@ -670,6 +670,22 @@ input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
 .coach-page { flex-direction: column; min-height: calc(100svh - var(--tab-h) - var(--safe-b)); padding-bottom: 104px; }
 .view.active.coach-page { display: flex; }
 .coach-head { padding: calc(22px + env(safe-area-inset-top, 0px)) 2px 10px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.coach-head-actions { display: flex; align-items: center; gap: 7px; flex: none; }
+.coach-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 252, 246, 0.75);
+  color: var(--ink-soft);
+  font-size: 10px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.coach-clock .icon { width: 13px; height: 13px; color: var(--green-2); }
 .coach-id { display: flex; align-items: center; gap: 11px; }
 .coach-avatar {
   width: 42px;
@@ -2617,6 +2633,15 @@ html[data-theme="skeuo"] .toast.error {
   background: linear-gradient(#8f4531, #642a1c);
 }
 
+html[data-theme="skeuo"] .coach-clock {
+  border: 1px solid #a99b81;
+  background: linear-gradient(#fdfaf1, #e7ddca);
+  box-shadow: inset 0 1px 0 #fff, 0 2px 0 #a19379;
+  color: #5a4e3b;
+  text-shadow: 0 1px 0 #fff;
+}
+html[data-theme="skeuo"] .coach-clock .icon { color: #7d6430; }
+
 </style>
 </head>
 <body>
@@ -2844,7 +2869,10 @@ html[data-theme="skeuo"] .toast.error {
             <div class="coach-status"><i class="status-dot" id="coachStatusDot"></i><span id="coachStatusText">DeepSeek 未连接</span></div>
           </div>
         </div>
-        <button class="icon-btn" data-action="api-settings" aria-label="教练设置"><svg class="icon"><use href="#i-settings"/></svg></button>
+        <div class="coach-head-actions">
+          <span class="coach-clock" id="coachClock" aria-label="当前时间"></span>
+          <button class="icon-btn" data-action="api-settings" aria-label="教练设置"><svg class="icon"><use href="#i-settings"/></svg></button>
+        </div>
       </header>
       <div id="coachContent"></div>
     </section>
@@ -4324,6 +4352,25 @@ function renderProfile() {
 
 /* ---------------- Coach ---------------- */
 
+function coachNow() {
+  const d = new Date();
+  const h = d.getHours();
+  const part = h < 5 ? "凌晨" : h < 8 ? "早晨" : h < 11 ? "上午" : h < 13 ? "中午" : h < 17 ? "下午" : h < 22 ? "晚上" : "深夜";
+  const time = d.toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit", hour12: false });
+  const date = `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 ${WEEKDAY_FULL[d.getDay()]}`;
+  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "Asia/Shanghai";
+  return { date, time, part, tz, full: `${date} ${time}（${part}，${tz}）` };
+}
+
+function updateCoachClock() {
+  const el = $("#coachClock");
+  if (!el) return;
+  const now = coachNow();
+  el.innerHTML = `${icon("clock")}<span>${now.time}</span>`;
+  el.title = now.full;
+  el.setAttribute("aria-label", `当前时间 ${now.time}`);
+}
+
 function buildCoachContext() {
   const p = state.profile || {};
   const t = state.targets || {};
@@ -4377,7 +4424,8 @@ function buildCoachContext() {
       return `${WEEKDAY_FULL[wd]} ${item?.type === "strength" ? `${item.title}（${item.exercises.length}个动作）` : "恢复/轻松活动"}`;
     })
     .join("；");
-  return `当前时间：${formatDateCN(todayKey())} ${new Date().toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" })}
+  const now = coachNow();
+  return `【现在】${now.full}。判断餐次、训练时机、睡眠建议时必须使用这个时间，不要假设当前是早晨或晚上。
 【用户档案】${p.name || "未提供称呼"}，${p.sex === "male" ? "男" : "女"}，${p.age} 岁，${p.height} cm，起始体重 ${p.weight} kg${p.waist ? `，腰围 ${p.waist} cm` : ""}；活动水平 ${ACTIVITY_LEVELS[p.activity]?.label || "-"}；每周可训练 ${p.trainingDays} 次；器械 ${EQUIPMENT_LABELS[p.equipment] || "-"}；经验 ${EXPERIENCE_LABELS[p.experience] || "-"}。
 【目标】每周减重约 ${p.goal} kg；每日 ${t.calories} kcal${t.manual ? "（用户手动设置）" : ""}；蛋白质 ${t.protein} g；碳水 ${t.carbs} g；脂肪 ${t.fat} g；饮水约 ${t.water} ml。BMR ${t.bmr}，公式 TDEE ${t.tdee}。
 【今天摄入】${totals.kcal} kcal，蛋白质 ${totals.p} g，碳水 ${totals.c} g，脂肪 ${totals.f} g。
@@ -4456,6 +4504,7 @@ function chatIntro() {
 
 function renderCoach() {
   if (!state.profile) return;
+  updateCoachClock();
   const apiReady = !!state.settings.apiKey;
   $("#coachStatusDot").className = `status-dot ${apiReady ? "on" : ""}`;
   $("#coachStatusText").textContent = apiReady
@@ -4518,7 +4567,7 @@ function renderCoach() {
   $("#coachContent").innerHTML = `<div class="chat-list" id="chatList" aria-live="polite">${messagesHtml}</div>
     <div class="card" style="padding:13px 15px;margin-top:18px">
       <div class="form-section-title"><h3>教练会看到什么</h3><span>仅本次对话</span></div>
-      <p style="margin-top:5px;color:var(--muted);font-size:9.5px;line-height:1.55">身体档案、今日饮食、体重、睡眠、步数与训练摘要。不会发送完整历史，也不会发送 API Key。</p>
+      <p style="margin-top:5px;color:var(--muted);font-size:9.5px;line-height:1.55">当前时间、身体档案、今日饮食、体重、睡眠、步数与训练摘要。不会发送完整历史，也不会发送 API Key。</p>
     </div>
     <p class="disclaimer" style="margin-top:10px">${COACH_DISCLAIMER}</p>`;
   $("#composerWrap").hidden = !apiReady || currentView !== "coach";
@@ -6185,7 +6234,7 @@ async function streamDeepSeek(messages, onDelta, signal) {
 }
 
 function buildChatMessages() {
-  const system = `${COACH_SYSTEM_PROMPT}\n\n以下是用户当下的数据摘要，请结合它回答，但不要逐条复述：\n${buildCoachContext()}`;
+  const system = `${COACH_SYSTEM_PROMPT}\n\n【时间规则】当前时间是 ${coachNow().full}。用户问“现在/今天/早饭/午饭/晚饭/睡前”时，必须以这个时间为准；回答里可以自然带出时段，不要编造时间。\n\n以下是用户当下的数据摘要，请结合它回答，但不要逐条复述：\n${buildCoachContext()}`;
   const history = state.chat
     .filter((m) => !m.error && !m.streaming && m.content && (m.role === "user" || m.role === "assistant"))
     .slice(-10)
@@ -6848,6 +6897,8 @@ function boot() {
   } else {
     showOnboarding();
   }
+  updateCoachClock();
+  setInterval(updateCoachClock, 30000);
   syncBodyLock();
 }
 
